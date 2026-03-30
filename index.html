@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>EventHub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-stack">
+        <div class="appmark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="ticket-icon">
+            <path d="M5 7h14a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4V8a1 1 0 0 1 1-1zM9 7v12m6-12v12" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">EventHub</h1>
+          <div class="app-subtitle">Browse events, reserve seats, and manage bookings</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="content-inner">
+      <section class="panel analytics-panel">
+        <div class="panel-heading">
+          <h2 class="panel-title">Analytics Dashboard</h2>
+          <div class="panel-subtitle">Live snapshot of your activity</div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="metric-label">Events</div>
+            <div class="metric-value" id="totalEvents">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Bookings</div>
+            <div class="metric-value" id="totalBookings">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Seats booked</div>
+            <div class="metric-value" id="totalSeats">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Top Event</div>
+            <div class="metric-value" id="topEvent">-</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Revenue</div>
+            <div class="metric-value">
+              <span class="currency">₹</span><span id="revenue">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="split">
+        <section class="panel events-panel">
+          <div class="panel-heading">
+            <h2 class="panel-title">Events</h2>
+          </div>
+
+          <div class="events-toolbar">
+            <div class="filters">
+              <input
+                type="text"
+                id="search"
+                placeholder="Search events..."
+                onkeyup="searchEvents()"
+              >
+
+              <div class="select-wrap">
+                <select id="categoryFilter" onchange="filterEvents()">
+                  <option value="All">All categories</option>
+                  <option value="Music">Music</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Food">Food</option>
+                </select>
+                <span class="select-arrow" aria-hidden="true">▾</span>
+              </div>
+
+              <label class="checkbox">
+                <input type="checkbox" id="availableOnly" onchange="filterEvents()">
+                <span>Available only</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="eventList" class="event-grid"></div>
+        </section>
+
+        <section class="panel bookings-panel">
+          <div class="panel-heading">
+            <h2 class="panel-title">Booking Records</h2>
+          </div>
+
+          <div id="bookingList" class="booking-list"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <!-- Booking modal (replaces prompt-based UX) -->
+  <div id="bookingModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="bookingModalOverlay"></div>
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Book Tickets</div>
+          <div class="modal-subtitle" id="bookingModalEventName">Event</div>
+        </div>
+        <button type="button" class="modal-close" id="bookingModalClose" aria-label="Close">×</button>
+      </div>
+
+      <form id="bookingForm" class="modal-body">
+        <label class="field">
+          <span>Name</span>
+          <input id="bookingName" type="text" autocomplete="name" placeholder="Enter your name" />
+        </label>
+
+        <label class="field">
+          <span>Number of seats</span>
+          <input
+            id="bookingSeats"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Eg. 2"
+          />
+        </label>
+
+        <div id="bookingError" class="modal-error" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="bookingCancelBtn">Cancel</button>
+          <button type="submit" class="primary-btn modal-primary">Confirm booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
